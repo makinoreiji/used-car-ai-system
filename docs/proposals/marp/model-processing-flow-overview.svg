@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="1540" viewBox="0 0 920 1540">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#111"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #111; }
+      .title { font-size: 28px; font-weight: 700; }
+      .box-title { font-size: 16px; font-weight: 700; }
+      .box-text { font-size: 12px; }
+      .pill-text { font-size: 13px; font-weight: 700; }
+      .label { font-size: 13px; font-weight: 700; }
+      .box { stroke: #111; stroke-width: 4; rx: 8; ry: 8; fill: #fff; }
+      .pill { stroke: #111; stroke-width: 2; fill: #fff; }
+      .black { fill: #000; stroke: #000; }
+      .black-text { fill: #fff; font-size: 16px; font-weight: 700; }
+      .edge { stroke: #111; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .edge-noarrow { stroke: #111; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <text class="title" x="460" y="45" text-anchor="middle">モデル処理の全体像</text>
+
+  <rect class="black" x="400" y="80" width="120" height="40" rx="8" ry="8"/>
+  <text class="black-text" x="460" y="106" text-anchor="middle">画像</text>
+
+  <rect class="box" x="360" y="190" width="200" height="80"/>
+  <text class="box-title" x="460" y="218" text-anchor="middle">分類（ResNet50）</text>
+  <text class="box-text" x="460" y="248" text-anchor="middle">外装 / 内装 / 広告に分類する</text>
+  <path class="edge" d="M460 120 L460 190"/>
+  <text class="label" x="485" y="155">入力</text>
+
+  <ellipse class="pill" cx="190" cy="230" rx="95" ry="58" fill="#f8cecc" stroke="#b85450"/>
+  <text class="pill-text" x="190" y="217" text-anchor="middle">処理対象外 /</text>
+  <text class="pill-text" x="190" y="238" text-anchor="middle">掲載不可候補</text>
+  <text class="pill-text" x="190" y="259" text-anchor="middle">内装・広告など</text>
+  <path class="edge" d="M360 230 L285 230"/>
+  <text class="label" x="310" y="205" text-anchor="middle">内装・広告に</text>
+  <text class="label" x="310" y="224" text-anchor="middle">分類された場合</text>
+
+  <ellipse class="pill" cx="460" cy="360" rx="90" ry="25"/>
+  <text class="pill-text" x="460" y="365" text-anchor="middle">外装と分類された画像</text>
+  <path class="edge" d="M460 270 L460 335"/>
+  <text class="label" x="485" y="310">出力</text>
+
+  <rect class="box" x="190" y="470" width="210" height="80"/>
+  <text class="box-title" x="295" y="498" text-anchor="middle">検知（YOLOX）</text>
+  <text class="box-text" x="295" y="528" text-anchor="middle">バナー / ナンバー bbox を検知する</text>
+
+  <rect class="box" x="520" y="470" width="230" height="80"/>
+  <text class="box-title" x="635" y="495" text-anchor="middle">セグメンテーション</text>
+  <text class="box-title" x="635" y="516" text-anchor="middle">（DeepLabV3+ ResNet50）</text>
+  <text class="box-text" x="635" y="538" text-anchor="middle">車体 / ナンバーの mask を作成</text>
+
+  <path class="edge" d="M420 382 L295 470"/>
+  <text class="label" x="330" y="430">入力</text>
+  <path class="edge" d="M500 382 L635 470"/>
+  <text class="label" x="565" y="430">入力</text>
+
+  <ellipse class="pill" cx="245" cy="650" rx="70" ry="25"/>
+  <text class="pill-text" x="245" y="655" text-anchor="middle">バナーの bbox</text>
+  <ellipse class="pill" cx="365" cy="650" rx="70" ry="25"/>
+  <text class="pill-text" x="365" y="655" text-anchor="middle">ナンバーの bbox</text>
+  <ellipse class="pill" cx="565" cy="650" rx="70" ry="25"/>
+  <text class="pill-text" x="565" y="655" text-anchor="middle">車体の mask</text>
+  <ellipse class="pill" cx="685" cy="650" rx="80" ry="25"/>
+  <text class="pill-text" x="685" y="655" text-anchor="middle">ナンバーの mask</text>
+
+  <path class="edge" d="M270 550 L245 625"/>
+  <text class="label" x="220" y="590">出力</text>
+  <path class="edge" d="M320 550 L365 625"/>
+  <path class="edge" d="M610 550 L565 625"/>
+  <path class="edge" d="M660 550 L685 625"/>
+  <text class="label" x="690" y="590">出力</text>
+
+  <rect class="box" x="330" y="760" width="260" height="80"/>
+  <text class="box-title" x="460" y="788" text-anchor="middle">マスク処理（NumPy / OpenCV）</text>
+  <text class="box-text" x="460" y="818" text-anchor="middle">バナー mask 作成 + 車体領域を除外</text>
+
+  <path class="edge" d="M245 675 L390 760"/>
+  <text class="label" x="305" y="720">入力</text>
+  <path class="edge" d="M565 675 L520 760"/>
+  <text class="label" x="560" y="720">入力</text>
+
+  <ellipse class="pill" cx="460" cy="930" rx="115" ry="25"/>
+  <text class="pill-text" x="460" y="935" text-anchor="middle">車体を除外したバナーの mask</text>
+  <path class="edge" d="M460 840 L460 905"/>
+  <text class="label" x="485" y="885">出力</text>
+
+  <rect class="box" x="330" y="1030" width="260" height="90"/>
+  <text class="box-title" x="460" y="1058" text-anchor="middle">インペイント</text>
+  <text class="box-title" x="460" y="1078" text-anchor="middle">（LaMa / Hyper-SD）</text>
+  <text class="box-text" x="460" y="1098" text-anchor="middle">fallback: OpenCV inpaint / バナー領域を補完</text>
+  <path class="edge" d="M460 955 L460 1030"/>
+  <text class="label" x="485" y="995">入力</text>
+  <text class="label" x="508" y="1014">※ 元画像も入力として与える</text>
+
+  <ellipse class="pill" cx="460" cy="1200" rx="95" ry="25"/>
+  <text class="pill-text" x="460" y="1205" text-anchor="middle">バナー補完後の画像</text>
+  <path class="edge" d="M460 1120 L460 1175"/>
+  <text class="label" x="485" y="1160">出力</text>
+
+  <rect class="box" x="320" y="1310" width="280" height="80"/>
+  <text class="box-title" x="460" y="1338" text-anchor="middle">ナンバー処理</text>
+  <text class="box-title" x="460" y="1358" text-anchor="middle">（OpenCV Gaussian blur / gray fill）</text>
+  <text class="box-text" x="460" y="1378" text-anchor="middle">ナンバーのぼかし・塗りつぶし</text>
+  <path class="edge" d="M460 1225 L460 1310"/>
+  <text class="label" x="485" y="1280">入力</text>
+
+  <path class="edge" d="M365 675 L348 1310"/>
+  <text class="label" x="310" y="990">入力</text>
+  <path class="edge" d="M685 675 L600 1350"/>
+  <text class="label" x="650" y="990">入力</text>
+
+  <rect class="black" x="400" y="1470" width="120" height="40" rx="8" ry="8"/>
+  <text class="black-text" x="460" y="1496" text-anchor="middle">処理された画像</text>
+  <path class="edge" d="M460 1390 L460 1470"/>
+  <text class="label" x="485" y="1440">出力</text>
+</svg>

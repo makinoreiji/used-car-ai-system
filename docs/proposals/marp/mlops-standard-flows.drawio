@@ -1,0 +1,127 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.0.3 Chrome/140.0.7339.249 Electron/38.7.0 Safari/537.36" version="29.0.3" pages="2">
+  <diagram id="raw-data-to-training-data-flow" name="生データ取得〜教師データ作成">
+    <mxGraphModel dx="2326" dy="859" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="flow" value="生データ取得 〜 教師データ作成までのフロー&lt;br&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;アノテーション補助AIによるアノテーションを使い、人間レビューを挟んで教師データを作る&lt;/font&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=16;startSize=80;fontColor=#111827;" parent="1" vertex="1">
+          <mxGeometry y="80" width="720" height="680" as="geometry" />
+        </mxCell>
+        <mxCell id="raw" value="生データ取得" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="flow" vertex="1">
+          <mxGeometry x="220" y="120" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="prelabel" value="アノテーション補助AIによるアノテーション" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="flow" vertex="1">
+          <mxGeometry x="220" y="240" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gate" value="人間レビューが必要？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="flow" vertex="1">
+          <mxGeometry x="220" y="360" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="review" value="人間レビュー / 修正" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="flow" vertex="1">
+          <mxGeometry x="40" y="480" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gold" value="教師データ化" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="flow" vertex="1">
+          <mxGeometry x="410" y="480" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="log" value="レビュー結果 / ズレログ保存" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="flow" vertex="1">
+          <mxGeometry x="40" y="600" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#6C8EBF;" parent="flow" source="raw" target="prelabel" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#6C8EBF;" parent="flow" source="prelabel" target="gate" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="YES" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#6C8EBF;fontSize=11;fontStyle=1;" parent="flow" source="gate" target="review" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" value="NO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeWidth=2;strokeColor=#6C8EBF;fontSize=11;fontStyle=1;" parent="flow" source="gate" target="gold" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#6C8EBF;" parent="flow" source="review" target="gold" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#6C8EBF;" parent="flow" source="review" target="log" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p0bJjRgjiuZWY2Ab76vq-1" value="&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;b&gt;このアノテーションは、&lt;/b&gt;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;b&gt;アノテーション補助AIによる&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;b&gt;仮判定として扱う&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;b&gt;最終的な教師データ化は&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;b&gt;人間レビュー後に行う&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=6;dy=10;size=5;boundedLbl=1;strokeWidth=2;" parent="flow" vertex="1">
+          <mxGeometry x="490" y="160" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="lvWekCP_vf50JLXE_MES-1" value="&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;b&gt;必要に応じて&lt;/b&gt;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;b&gt;人間がレビューする&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=143;dy=15;size=5;boundedLbl=1;strokeWidth=2;" parent="flow" vertex="1">
+          <mxGeometry x="-60" y="420" width="180" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="2L1WE--76MMDm5N-TKFQ" name="モデル学習">
+    <mxGraphModel dx="1426" dy="859" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-1" value="モデルの学習・継続改善のための標準フロー&lt;br&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;教師データを使ってモデルを育て、本番利用できる状態にする&lt;/font&gt;" style="swimlane;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=16;startSize=80;fontColor=#111827;" parent="1" vertex="1">
+          <mxGeometry x="440" y="400" width="560" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-2" value="教師データを学習形式に変換" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#82B366;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="aLvb3IjoNE4-SOXqNN1v-1" vertex="1">
+          <mxGeometry x="140" y="120" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-3" value="学習" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#82B366;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="aLvb3IjoNE4-SOXqNN1v-1" vertex="1">
+          <mxGeometry x="140" y="240" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-4" value="評価" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#82B366;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="aLvb3IjoNE4-SOXqNN1v-1" vertex="1">
+          <mxGeometry x="140" y="360" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-5" value="基準を満たす？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="aLvb3IjoNE4-SOXqNN1v-1" vertex="1">
+          <mxGeometry x="140" y="480" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-6" value="本番利用候補として登録" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#82B366;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="aLvb3IjoNE4-SOXqNN1v-1" vertex="1">
+          <mxGeometry x="140" y="600" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-7" value="デプロイ" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#82B366;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="aLvb3IjoNE4-SOXqNN1v-1" vertex="1">
+          <mxGeometry x="140" y="720" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-8" value="監視" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#82B366;fontColor=#111827;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;strokeWidth=2;" parent="aLvb3IjoNE4-SOXqNN1v-1" vertex="1">
+          <mxGeometry x="140" y="840" width="280" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-9" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#82B366;" parent="aLvb3IjoNE4-SOXqNN1v-1" source="aLvb3IjoNE4-SOXqNN1v-2" target="aLvb3IjoNE4-SOXqNN1v-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-10" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#82B366;" parent="aLvb3IjoNE4-SOXqNN1v-1" source="aLvb3IjoNE4-SOXqNN1v-3" target="aLvb3IjoNE4-SOXqNN1v-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-11" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#82B366;" parent="aLvb3IjoNE4-SOXqNN1v-1" source="aLvb3IjoNE4-SOXqNN1v-4" target="aLvb3IjoNE4-SOXqNN1v-5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-12" value="YES" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#82B366;fontSize=11;fontStyle=1;" parent="aLvb3IjoNE4-SOXqNN1v-1" source="aLvb3IjoNE4-SOXqNN1v-5" target="aLvb3IjoNE4-SOXqNN1v-6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-13" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#82B366;" parent="aLvb3IjoNE4-SOXqNN1v-1" source="aLvb3IjoNE4-SOXqNN1v-6" target="aLvb3IjoNE4-SOXqNN1v-7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-14" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#82B366;" parent="aLvb3IjoNE4-SOXqNN1v-1" source="aLvb3IjoNE4-SOXqNN1v-7" target="aLvb3IjoNE4-SOXqNN1v-8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-15" value="NO" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#82B366;dashed=1;fontSize=11;fontStyle=1;entryX=1;entryY=0.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" parent="aLvb3IjoNE4-SOXqNN1v-1" source="aLvb3IjoNE4-SOXqNN1v-5" target="aLvb3IjoNE4-SOXqNN1v-2" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="500" />
+              <mxPoint x="520" y="141" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aLvb3IjoNE4-SOXqNN1v-16" value="改善が必要" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#82B366;dashed=1;fontSize=11;fontStyle=1;entryX=0;entryY=0.5;exitX=0;exitY=0.5;" parent="aLvb3IjoNE4-SOXqNN1v-1" source="aLvb3IjoNE4-SOXqNN1v-8" target="aLvb3IjoNE4-SOXqNN1v-2" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="860" />
+              <mxPoint x="40" y="141" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oyEyenhwWIo45kOcGHm7-1" value="&lt;span&gt;&lt;b&gt;このフローは、&lt;/b&gt;&lt;/span&gt;&lt;div&gt;&lt;span&gt;&lt;b&gt;AWS SageMaker で&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;b&gt;オーケストレーション可能&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=30;dy=15;size=5;boundedLbl=1;strokeWidth=3;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="870" y="320" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="TViSqXCMCEYa83JtFgT5-1" value="&lt;b&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;教師データ作成は&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;別フローで行い、&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;確定した教師データを&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;モデル学習に使う&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=6;dy=10;size=5;boundedLbl=1;strokeWidth=2;" parent="1" vertex="1">
+          <mxGeometry x="820" y="460" width="240" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

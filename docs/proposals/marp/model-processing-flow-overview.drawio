@@ -1,0 +1,134 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.0.3 Chrome/140.0.7339.249 Electron/38.7.0 Safari/537.36" version="29.0.3">
+  <diagram name="モデル処理の全体像" id="0">
+    <mxGraphModel dx="3877" dy="2192" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="7TufuDqeb8vsPH1sf1u--21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--22" target="7TufuDqeb8vsPH1sf1u--11">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-500" y="360" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" value="モデル処理の全体像" style="text;html=1;strokeColor=none;fillColor=none;fontSize=28;fontStyle=1;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry x="-730" y="-50" width="460" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--10" value="&lt;b&gt;内装・広告&lt;/b&gt;&lt;div&gt;&lt;b&gt;に&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;分類された場合&lt;/b&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-720" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--19" value="&lt;b&gt;出力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-500" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--4" value="分類（ResNet50）&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;外装 / 内装 / 広告に分類する&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fontStyle=1;spacingTop=0;spacing=2;verticalAlign=bottom;strokeWidth=4;" vertex="1" parent="1">
+          <mxGeometry x="-600" y="160" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--6" value="&lt;b&gt;入力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--5" target="7TufuDqeb8vsPH1sf1u--4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--5" value="画像" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#000000;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="-560" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--7" target="7TufuDqeb8vsPH1sf1u--25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--27" value="&lt;b&gt;出力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--7" target="7TufuDqeb8vsPH1sf1u--24">
+          <mxGeometry x="-0.5152" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--7" value="検知（YOLOX）&lt;div&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;バナー / ナンバー bbox を検知する&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fontStyle=1;verticalAlign=bottom;strokeWidth=4;" vertex="1" parent="1">
+          <mxGeometry x="-770" y="440" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--11" target="7TufuDqeb8vsPH1sf1u--29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--31" value="&lt;b&gt;出力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--11" target="7TufuDqeb8vsPH1sf1u--28">
+          <mxGeometry x="-0.5" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--11" value="セグメンテーション&lt;br&gt;（DeepLabV3+ ResNet50）&lt;br&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;車体 / ナンバーの mask を作成&lt;/font&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;fontStyle=1;verticalAlign=bottom;strokeWidth=4;" vertex="1" parent="1">
+          <mxGeometry x="-440" y="440" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--35" value="&lt;b&gt;出力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--13" target="7TufuDqeb8vsPH1sf1u--34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--13" value="マスク処理（NumPy / OpenCV）&lt;div&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;バナー mask 作成 +&amp;nbsp;車体領域を除外&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=default;strokeColor=#000000;fontSize=15;fontStyle=1;verticalAlign=bottom;strokeWidth=4;" vertex="1" parent="1">
+          <mxGeometry x="-620" y="720" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--20" value="&lt;b&gt;入力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=1;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--22" target="7TufuDqeb8vsPH1sf1u--7">
+          <mxGeometry x="-0.6735" relative="1" as="geometry">
+            <mxPoint x="-500" y="360" as="sourcePoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--22" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 11px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 700; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;外装と分類された画像&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-580" y="320" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--23" value="&lt;span style=&quot;font-size: 14px; font-weight: 700;&quot;&gt;処理対象外 / 掲載不可候補&lt;/span&gt;&lt;br style=&quot;font-size: 14px; font-weight: 700;&quot;&gt;&lt;span style=&quot;font-size: 14px; font-weight: 700;&quot;&gt;内装・広告など&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-890" y="140" width="170" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--24" target="7TufuDqeb8vsPH1sf1u--13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--24" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;バナーの bbox&lt;/b&gt;&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-640" y="600" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--42" value="&lt;b&gt;入力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--25" target="7TufuDqeb8vsPH1sf1u--37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--25" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;ナンバーの bbox&lt;/b&gt;&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-800" y="600" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--43" value="&lt;b&gt;入力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--28" target="7TufuDqeb8vsPH1sf1u--37">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-260" y="1320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--28" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;ナンバーの mask&lt;/b&gt;&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-320" y="600" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--33" value="&lt;b&gt;入力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--29" target="7TufuDqeb8vsPH1sf1u--13">
+          <mxGeometry x="0.5008" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--29" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;車体の mask&lt;/b&gt;&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-480" y="600" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--38" value="&lt;b&gt;入力&lt;/b&gt;&lt;div&gt;&lt;b&gt;※ 元画像も入力として与える&lt;/b&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--34" target="7TufuDqeb8vsPH1sf1u--36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--34" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;車体を除外した バナーの mask&lt;/b&gt;&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-580" y="880" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--40" value="&lt;b&gt;出力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--36" target="7TufuDqeb8vsPH1sf1u--39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--36" value="インペイント&lt;br&gt;（LaMa / Hyper-SD）&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;fallback: OpenCV inpaint&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;バナー領域を補完&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;strokeWidth=4;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="-620" y="1000" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--45" value="&lt;b&gt;出力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--37" target="7TufuDqeb8vsPH1sf1u--44">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--37" value="ナンバー処理&lt;br&gt;（OpenCV Gaussian blur / gray fill）&lt;div&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;ナンバーのぼかし・塗りつぶし&lt;/font&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=14;fontStyle=1;strokeWidth=4;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="-640" y="1280" width="280" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--41" value="&lt;b&gt;入力&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="7TufuDqeb8vsPH1sf1u--39" target="7TufuDqeb8vsPH1sf1u--37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--39" value="&lt;span style=&quot;font-size: 11px;&quot;&gt;&lt;b&gt;バナー補完後の画像&lt;/b&gt;&lt;/span&gt;" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="-580" y="1160" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7TufuDqeb8vsPH1sf1u--44" value="処理された画像" style="rounded=1;whiteSpace=wrap;html=1;fontSize=16;fontStyle=1;fillColor=#000000;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="-560" y="1440" width="120" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

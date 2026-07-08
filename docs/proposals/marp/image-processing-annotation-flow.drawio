@@ -1,0 +1,69 @@
+<mxfile host="app.diagrams.net" modified="2026-06-12T12:30:00.000Z" agent="Codex" version="26.0.0">
+  <diagram id="image-processing-annotation-flow" name="Image Processing Annotation Flow">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="車両画像処理とアノテーションフロー" style="text;html=1;strokeColor=none;fillColor=none;fontSize=26;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="900" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="processLane" value="モデル処理フロー" style="swimlane;html=1;rounded=0;whiteSpace=wrap;fillColor=#e8f1ff;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="1520" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="input" value="入力画像" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="170" width="150" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="classify" value="分類&#xa;&#xa;ResNet50&#xa;外装 / 内装 / 広告" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="150" width="190" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="detect" value="検知&#xa;&#xa;YOLOX&#xa;store_banner / plate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="150" width="190" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="segment" value="セグメンテーション&#xa;&#xa;DeepLabV3+ ResNet50&#xa;car / plate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="820" y="150" width="210" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="inpaint" value="インペイント&#xa;&#xa;LaMa / Hyper-SD / OpenCV&#xa;mask 領域を補完" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="150" width="190" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="output" value="出力画像" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="170" width="150" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="input" target="classify"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="classify" target="detect"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="detect" target="segment"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="segment" target="inpaint"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;" edge="1" parent="1" source="inpaint" target="output"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="annLane" value="各工程のアノテーションフロー" style="swimlane;html=1;rounded=0;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="1520" height="520" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="classAnn" value="分類アノテーション&#xa;&#xa;作り方: 手作業&#xa;&#xa;画像を見る&#xa;→ 外装 / 内装 / 広告を選ぶ&#xa;→ reviewer が確認&#xa;→ ResNet50 の正解ラベルとして保存&#xa;&#xa;主な移管対象: バイト作業者" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="110" y="430" width="300" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="detectAnn" value="検知アノテーション&#xa;&#xa;作り方: SAM3 擬似ラベル&#xa;&#xa;SAM3 で候補作成&#xa;→ store_banner / plate の bbox 化&#xa;→ 必要に応じて人間が確認・修正&#xa;→ YOLOX 学習データとして保存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="470" y="430" width="300" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="segAnn" value="セグメンテーションアノテーション&#xa;&#xa;作り方: SAM3 擬似ラベル&#xa;&#xa;SAM3 で候補作成&#xa;→ car / plate の mask 化&#xa;→ 必要に応じて人間が確認・修正&#xa;→ DeepLabV3+ ResNet50 学習データとして保存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="830" y="430" width="300" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="inpaintAnn" value="インペイントアノテーション&#xa;&#xa;作り方: SAM3 擬似ラベル&#xa;&#xa;SAM3 で候補作成&#xa;→ 消す領域 / 保護領域の mask 化&#xa;→ 必要に応じて人間が確認・修正&#xa;→ LaMa 用 inpainting dataset として保存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="430" width="300" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="classLink" value="" style="endArrow=block;html=1;rounded=0;dashed=1;strokeWidth=2;strokeColor=#d6b656;" edge="1" parent="1" source="classify" target="classAnn"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="detectLink" value="" style="endArrow=block;html=1;rounded=0;dashed=1;strokeWidth=2;strokeColor=#82b366;" edge="1" parent="1" source="detect" target="detectAnn"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="segLink" value="" style="endArrow=block;html=1;rounded=0;dashed=1;strokeWidth=2;strokeColor=#82b366;" edge="1" parent="1" source="segment" target="segAnn"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="inpaintLink" value="" style="endArrow=block;html=1;rounded=0;dashed=1;strokeWidth=2;strokeColor=#82b366;" edge="1" parent="1" source="inpaint" target="inpaintAnn"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="note" value="要点: 分類は手作業がボトルネック。検知・セグメンテーション・インペイントは SAM3 の疑似ラベルを起点にする。" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="260" y="760" width="1080" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
